@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aull 💗</title>
+
+<!-- Fonts Cantik -->
+<link href="https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+/* Reset */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(#ffe0f3, #ffd3eb, #fff0f8);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Container */
+.container {
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Foto lebih kecil & cantik */
+#foto {
+    width: 170px;
+    border-radius: 35px;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 0 18px rgba(255, 130, 170, 0.6),
+                0 0 35px rgba(255, 160, 200, 0.4);
+    animation: glow 4s infinite alternate ease-in-out;
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 15px rgba(255,140,180,0.5); }
+    100% { box-shadow: 0 0 35px rgba(255,100,160,0.9); }
+}
+
+/* Judul lucu */
+.title {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: #ff4da6;
+    margin-top: 18px;
+    text-shadow: 0 0 8px rgba(255,150,190,0.5);
+}
+
+/* Button */
+button {
+    background: linear-gradient(135deg,#ff66b8,#ff8ccf);
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    color: white;
+    margin-top: 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255,120,170,0.5);
+    transition: 0.3s;
+}
+button:hover { 
+    transform: scale(1.08);
+}
+
+/* Pesan */
+#pesan {
+    display: none;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 450px;
+    padding: 20px;
+    border-radius: 25px;
+    background: rgba(255,240,248,0.8);
+    border: 3px solid #ffb4dd;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 15px rgba(255,150,200,0.4);
+    animation: fadeIn .7s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Typing text */
+#typingText {
+    font-family: 'Cookie', cursive;
+    font-size: 32px;
+    color: #ff4da6;
+    text-shadow: 0 0 10px rgba(255,150,200,0.6);
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* Love Floating */
+.love {
+    position: fixed;
+    font-size: 20px;
+    color: #ff70c6;
+    animation: loveFloat 4s linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+@keyframes loveFloat {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-120vh) scale(1.3); }
+}
+
+/* Balon lucu */
+.balloon {
+    position: fixed;
+    width: 25px;
+    height: 35px;
+    background: #ff9acd;
+    border-radius: 50% 50% 45% 45%;
+    animation: balloonUp 7s infinite ease-in-out;
+    opacity: 0.85;
+    z-index: 0;
+}
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 18px;
+    background: #ff9acd;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes balloonUp {
+    0% { transform: translateY(110vh); }
+    100% { transform: translateY(-20vh); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Foto -->
+<img id="foto" src="aul.jpg" alt="foto kamu">
+
+<h2 class="title">Happy Birthday Aull 🎀💗</h2>
+
+<!-- Tombol -->
+<button onclick="showMessage()">💗 Pesan Buat Kamu 💗</button>
+
+<!-- Musik -->
+<audio id="musik" src="diego_gonzalez-thankyou_for_everything.mp3"></audio>
+
+<!-- Pesan -->
+<div id="pesan">
+    <div id="typingText"></div>
+</div>
+
+
+<script>
+
+// TEXT ROMANTIS
+let message = `Selamat ulang tahun yaa sayangg 💗✨
+
+Semoga hari ini jadi awal dari banyak hal baik buat kamu.
+Aku harap di usia barumu ini, kamu makin nemu kedamaian,🎀 
+makin banyak senyum tulus,sehat,semua yang lagi kamu kejar bisa pelan-pelan tercapai.
+dan makin deket sama hal-hal yang kamu impikan,💞 
+Aku seneng banget bisa ada di hidup kamu, ngeliat semua sisi kamu, dan nemenin kamu sejauh ini.🎀 
+Terima kasih ya sudah selalu jadi versi terbaikmu buat aku. 
+Semoga aku masih bisa terus ada di samping kamu dan jadi salah satu alasan kamu senyum hari ini 🤍
+aku tetap doain semuanya lancar buat kamu.🎀
+
+Selamat ulang tahun sekali lagi.
+Semoga hidupmu selalu dipertemukan sama orang-orang dan momen-momen yang bikin hatimu ringan.💞
+
+Tetap cantik, lembut,punk dan lucu seperti biasanya ya 💞`;
+
+// TYPEWRITER
+function typeWriter(txt, i) {
+    if (i < txt.length) {
+        document.getElementById("typingText").innerHTML += txt.charAt(i);
+        setTimeout(() => typeWriter(txt, i+1), 50);
+    }
+}
+
+// TAMPILKAN PESAN
+function showMessage() {
+    document.getElementById("pesan").style.display = "block";
+    document.getElementById("musik").play();
+    typeWriter(message, 0);
+}
+
+// floating love
+for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "love";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDelay = Math.random() * 4 + "s";
+    heart.style.fontSize = (15 + Math.random() * 15) + "px";
+    document.body.appendChild(heart);
+}
+
+// balloons
+for (let i = 0; i < 12; i++) {
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random() * 100 + "%";
+    b.style.background = `hsl(${Math.random()*360}, 80%, 80%)`;
+    b.style.animationDelay = (Math.random()*6) + "s";
+    document.body.appendChild(b);
+}
+
+</script>
+
+</body>
+</html>
